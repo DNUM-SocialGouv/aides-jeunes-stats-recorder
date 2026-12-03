@@ -65,6 +65,16 @@ curl -v -X POST \
   http://localhost:4000/benefits
 ```
 
+# Supervision
+
+`GET /health` répond `200` avec la date du dernier enregistrement reçu, ou `503` si MongoDB est injoignable :
+
+```json
+{ "status": "ok", "last_record_at": "2026-12-03T09:12:45.123Z" }
+```
+
+Le simulateur l'interroge chaque jour et alerte sur Mattermost si aucun enregistrement n'est arrivé depuis plus de 24 h.
+
 # Récupération des statistiques
 
 Les statistiques sont récupérables sur `http://localhost:4000/statistics`.

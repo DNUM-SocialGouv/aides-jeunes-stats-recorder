@@ -16,6 +16,14 @@ module.exports = {
     }
     return await BenefitsRecordsSchema.create(benefitRecordOrRecords)
   },
+  // _id is indexed and set on insertion, unlike created_at
+  async getLastRecordDate() {
+    const lastRecord = await BenefitsRecordsSchema.findOne({}, { _id: 1 })
+      .sort({ _id: -1 })
+      .maxTimeMS(2000)
+      .lean()
+    return lastRecord ? lastRecord._id.getTimestamp() : null
+  },
   async aggregateBenefitEvents(startAt) {
     return await BenefitsRecordsSchema.aggregate([
       {
