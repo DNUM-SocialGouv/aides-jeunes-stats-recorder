@@ -16,15 +16,13 @@ module.exports = {
     }
     return await BenefitsRecordsSchema.create(benefitRecordOrRecords)
   },
-  // Trié par _id (indexé, horodaté à l'insertion) : created_at n'a pas d'index
+  // _id est indexé et horodaté par le serveur, contrairement à created_at
   async getLastRecordDate() {
-    const lastRecord = await BenefitsRecordsSchema.findOne(
-      {},
-      { created_at: 1 },
-    )
+    const lastRecord = await BenefitsRecordsSchema.findOne({}, { _id: 1 })
       .sort({ _id: -1 })
+      .maxTimeMS(2000)
       .lean()
-    return lastRecord ? lastRecord.created_at : null
+    return lastRecord ? lastRecord._id.getTimestamp() : null
   },
   async aggregateBenefitEvents(startAt) {
     return await BenefitsRecordsSchema.aggregate([

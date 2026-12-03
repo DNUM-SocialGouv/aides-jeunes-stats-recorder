@@ -5,7 +5,7 @@ const benefitsRecordsModel = require.main.require(
 
 const MONGOOSE_CONNECTED = 1
 
-async function getHealth(request, response, next) {
+async function getHealth(request, response) {
   if (mongoose.connection.readyState !== MONGOOSE_CONNECTED) {
     return response.status(503).json({ status: "error", mongo: "disconnected" })
   }
@@ -14,7 +14,8 @@ async function getHealth(request, response, next) {
     const lastRecordAt = await benefitsRecordsModel.getLastRecordDate()
     response.status(200).json({ status: "ok", last_record_at: lastRecordAt })
   } catch (error) {
-    next(error)
+    console.error(error.message)
+    response.status(503).json({ status: "error", mongo: "query_failed" })
   }
 }
 
