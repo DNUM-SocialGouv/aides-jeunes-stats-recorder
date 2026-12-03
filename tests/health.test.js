@@ -17,7 +17,7 @@ describe("GET /health", () => {
 
     expect(response.statusCode).toBe(200)
     expect(response.body.status).toBe("ok")
-    // Le record vient d'être créé : moins d'une minute
+    // The record was just created: less than a minute ago
     expect(Date.now() - new Date(response.body.last_record_at)).toBeLessThan(
       60 * 1000,
     )

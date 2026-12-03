@@ -16,7 +16,7 @@ module.exports = {
     }
     return await BenefitsRecordsSchema.create(benefitRecordOrRecords)
   },
-  // _id est indexé et horodaté par le serveur, contrairement à created_at
+  // _id is indexed and set on insertion, unlike created_at
   async getLastRecordDate() {
     const lastRecord = await BenefitsRecordsSchema.findOne({}, { _id: 1 })
       .sort({ _id: -1 })
